@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ascenso 2026 — Recomposición Corporal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14181A;
+    --surface:#1D2321;
+    --surface-2:#252C29;
+    --line:#333B37;
+    --moss:#7C9B7E;
+    --moss-dim:#5A6F5C;
+    --clay:#B5764C;
+    --text:#EDEDE6;
+    --text-muted:#8B948E;
+    --good:#7C9B7E;
+    --warn:#C9A24B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:920px; margin:0 auto;}
+  h1{
+    font-family:'Fraunces', serif; font-weight:700; font-size:clamp(28px,5vw,42px);
+    margin:0 0 4px; letter-spacing:-0.01em;
+  }
+  .sub{color:var(--text-muted); font-size:14px; margin-bottom:28px;}
+  .sub b{color:var(--moss);}
+
+  .ascent{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:20px 20px 12px; margin-bottom:24px; position:relative;
+  }
+  .ascent-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-wrap:wrap; gap:6px;}
+  .ascent-label{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em;}
+  .week-badge{font-family:'Fraunces',serif; font-weight:600; font-size:22px; color:var(--moss);}
+  .sunday-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--clay); border:1px solid var(--clay); border-radius:999px; padding:3px 10px;}
+  svg#peaks{width:100%; height:110px; display:block;}
+  .week-row{display:flex; gap:4px; margin-top:8px;}
+  .week-dot{
+    flex:1; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:10px;
+    color:var(--text-muted); cursor:pointer; padding:6px 0; border-radius:6px;
+    border:1px solid transparent;
+  }
+  .week-dot.active{background:var(--moss); color:#0F1211; font-weight:600;}
+  .week-dot:hover:not(.active){border-color:var(--moss-dim);}
+
+  .tabs{display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap;}
+  .tab{
+    background:var(--surface); border:1px solid var(--line); color:var(--text-muted);
+    padding:9px 16px; border-radius:999px; font-size:13px; cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .tab.active{background:var(--clay); color:#1a1310; border-color:var(--clay); font-weight:600;}
+
+  .panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:22px; display:none;
+  }
+  .panel.active{display:block;}
+  .panel h2{font-family:'Fraunces',serif; font-size:20px; margin:0 0 4px;}
+  .panel .desc{color:var(--text-muted); font-size:13px; margin-bottom:18px;}
+  .panel h3{font-family:'Fraunces',serif; font-size:16px; margin:22px 0 10px;}
+  .panel h3:first-of-type{margin-top:0;}
+
+  /* Weekly plan table */
+  .week-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .week-table th{
+    text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.05em; color:var(--text-muted); padding:8px 10px; border-bottom:1px solid var(--line);
+  }
+  .week-table td{padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .week-table tr:last-child td{border-bottom:none;}
+  .daytag{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10px; padding:2px 8px;
+    border-radius:999px; text-transform:uppercase;
+  }
+  .daytag.pierna{background:rgba(181,118,76,.18); color:var(--clay);}
+  .daytag.superior{background:rgba(124,155,126,.18); color:var(--moss);}
+  .daytag.descanso{background:rgba(139,148,142,.18); color:var(--text-muted);}
+  .macros-mini{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-muted);}
+
+  /* Shopping list */
+  .shop-table{width:100%; border-collapse:collapse; font-size:13px; margin-bottom:8px;}
+  .shop-table td{padding:7px 10px; border-bottom:1px dashed var(--line);}
+  .shop-table td:last-child{text-align:right; font-family:'IBM Plex Mono',monospace; color:var(--moss); white-space:nowrap;}
+  .shop-table tr:last-child td{border-bottom:none;}
+
+  .protein-table{width:100%; border-collapse:collapse; font-size:13px; margin-top:10px;}
+  .protein-table th{
+    text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;
+    color:var(--text-muted); padding:6px 10px; border-bottom:1px solid var(--line);
+  }
+  .protein-table td{padding:8px 10px; border-bottom:1px dashed var(--line);}
+  .protein-table td:last-child{font-family:'IBM Plex Mono',monospace; color:var(--moss); white-space:nowrap;}
+
+  /* Sunday check-in */
+  .checkin-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px;}
+  @media (max-width:640px){.checkin-grid{grid-template-columns:repeat(2,1fr);}}
+  .g-field{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .g-field label{display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; font-family:'IBM Plex Mono',monospace; margin-bottom:6px;}
+  .g-field input, .g-field textarea, .g-field select{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--text);
+    border-radius:6px; padding:7px 8px; font-family:'IBM Plex Mono',monospace; font-size:13px;
+  }
+  .g-field textarea{grid-column:1/-1; min-height:60px; resize:vertical;}
+
+  .day-check-row{display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:14px;}
+  .day-check-row:last-child{border-bottom:none;}
+  .day-check-row input{width:16px; height:16px; accent-color:var(--moss);}
+  .day-check-row .dname{width:110px; flex-shrink:0; color:var(--text-muted); font-family:'IBM Plex Mono',monospace; font-size:12px;}
+  .day-check-row label{flex:1; cursor:pointer;}
+  .day-check-row.done label{text-decoration:line-through; color:var(--text-muted);}
+
+  .checklist-item{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px dashed var(--line);}
+  .checklist-item:last-child{border-bottom:none;}
+  .checklist-item input{margin-top:3px; width:16px; height:16px; accent-color:var(--clay);}
+  .checklist-item label{font-size:14px; line-height:1.4;}
+
+  .save-note{font-size:11px; color:var(--text-muted); font-family:'IBM Plex Mono',monospace; margin-top:14px; min-height:16px;}
+
+  .close-section{margin-bottom:22px;}
+  .close-section h3{margin:0 0 10px;}
+  .close-fields{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  @media (max-width:640px){.close-fields{grid-template-columns:repeat(2,1fr);}}
+  .close-field{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .close-field label{display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; font-family:'IBM Plex Mono',monospace; margin-bottom:6px;}
+  .close-field input, .close-field textarea{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--text);
+    border-radius:6px; padding:7px 8px; font-family:'IBM Plex Mono',monospace; font-size:13px;
+  }
+  .close-field textarea{min-height:56px; resize:vertical;}
+  .close-delta{font-size:11px; font-family:'IBM Plex Mono',monospace; margin-top:5px;}
+  .close-delta.down{color:var(--good);}
+  .close-delta.up{color:var(--warn);}
+  .close-delta.flat{color:var(--text-muted);}
+  .close-photo-row{display:flex; align-items:center; gap:10px; margin-bottom:4px;}
+  .close-photo-row input{width:16px; height:16px; accent-color:var(--clay);}
+  .close-wide{grid-column:1/-1;}
+
+  .cal-download-btn{
+    background:var(--clay); color:#1a1310; border:none; border-radius:10px;
+    padding:12px 22px; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px;
+    cursor:pointer;
+  }
+  .cal-download-btn:hover{filter:brightness(1.08);}
+
+  .daytype-row{display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;}
+  .daytype{
+    flex:1; min-width:140px; background:var(--surface-2); border:1px solid var(--line);
+    border-radius:10px; padding:10px 12px; cursor:pointer; text-align:center;
+  }
+  .daytype.sel{border-color:var(--moss); box-shadow:0 0 0 1px var(--moss) inset;}
+  .daytype .n{font-size:12px; color:var(--text-muted); font-family:'IBM Plex Mono',monospace;}
+  .daytype .k{font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:var(--text);}
+
+  .macro-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  @media (max-width:640px){.macro-grid{grid-template-columns:repeat(2,1fr);}}
+  .macro-card{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px;}
+  .macro-card .lbl{font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; font-family:'IBM Plex Mono',monospace;}
+  .macro-card .val{font-family:'Fraunces',serif; font-size:26px; font-weight:600; margin-top:6px;}
+  .macro-card .pct{font-size:11px; color:var(--text-muted); font-family:'IBM Plex Mono',monospace; margin-top:2px;}
+
+  .menu-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;}
+  @media (max-width:900px){.menu-cols{grid-template-columns:1fr 1fr;}}
+  @media (max-width:640px){.menu-cols{grid-template-columns:1fr;}}
+  .menu-col{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px;}
+  .menu-col .mc-title{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;}
+  .menu-col.protein .mc-title{color:var(--moss);}
+  .menu-col.carb .mc-title{color:var(--clay);}
+  .menu-col.fat .mc-title{color:var(--warn);}
+  .menu-col ul{margin:0 0 8px; padding-left:16px; font-size:13px; line-height:1.7;}
+  .menu-col .mc-total{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-muted); border-top:1px dashed var(--line); padding-top:8px;}
+
+  .meal-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  @media (max-width:900px){.meal-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:640px){.meal-grid{grid-template-columns:1fr;}}
+  .meal-card{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px;}
+  .meal-card .meal-title{font-family:'Fraunces',serif; font-size:16px; font-weight:600; margin-bottom:8px;}
+  .meal-card ul{margin:0 0 10px; padding-left:16px; font-size:13px; line-height:1.6;}
+  .meal-card .meal-macros{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--moss); border-top:1px dashed var(--line);
+    padding-top:8px; display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .meal-actual-label{display:block; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); font-family:'IBM Plex Mono',monospace; margin-top:10px; margin-bottom:4px;}
+  .meal-entry{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--text);
+    border-radius:6px; padding:6px 8px; font-family:'IBM Plex Mono',monospace; font-size:13px;
+  }
+  .meal-verdict{font-family:'IBM Plex Mono',monospace; font-size:11px; margin-top:6px; min-height:14px;}
+  .meal-verdict.ok{color:var(--good);}
+  .meal-verdict.off{color:var(--warn);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ascenso 2026</h1>
+  <p class="sub">Recomposición corporal · <b>55.6 kg objetivo</b> · piernas &amp; glúteos · dic 2026 · actualización cada domingo</p>
+
+  <div class="ascent">
+    <div class="ascent-top">
+      <span class="ascent-label">Progreso del programa</span>
+      <span class="week-badge" id="weekBadge">Semana 1</span>
+    </div>
+    <svg id="peaks" viewBox="0 0 800 110" preserveAspectRatio="none"></svg>
+    <div class="week-row" id="weekRow"></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-panel="plan">PLAN SEMANAL</div>
+    <div class="tab" data-panel="macros">MACROS POR DÍA</div>
+    <div class="tab" data-panel="compras">COMPRAS DE LA SEMANA</div>
+    <div class="tab" data-panel="calendario">CALENDARIO</div>
+    <div class="tab" data-panel="domingo">CHECK-IN DOMINGO</div>
+    <div class="tab" data-panel="cierre">CIERRE DE BLOQUE</div>
+  </div>
+
+  <div class="panel active" id="panel-plan">
+    <h2>Entrenamiento y alimentación — <span id="blockLabel"></span></h2>
+    <p class="desc">Este es tu plan fijo para toda la semana. Los pesos son puntos de partida — la primera semana de cada bloque, ajústalos: si terminas con 2-3 repeticiones de margen, está bien; si fallas antes o se siente muy pesado, baja el peso.</p>
+    <table class="week-table">
+      <thead><tr><th>Día</th><th>Entrenamiento</th><th>Tipo</th><th>Objetivo macros</th></tr></thead>
+      <tbody id="weekPlanBody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" id="panel-macros">
+    <h2>Macros objetivo por tipo de día</h2>
+    <p class="desc">Selecciona el tipo de día para ver exactamente qué son esas calorías: cuánto en proteína, carbohidrato y grasa.</p>
+    <div class="daytype-row" id="daytypeRow"></div>
+    <div class="macro-grid" id="macroGrid"></div>
+    <div id="menuExample" style="margin-top:20px;"></div>
+    <div id="mealPlan" style="margin-top:24px;"></div>
+  </div>
+
+  <div class="panel" id="panel-compras">
+    <h2>Lista de compras de la semana</h2>
+    <p class="desc">Calculada sobre tu plan real de 7 días (3 días pierna, 3 superior/cardio, 1 descanso). Cómprala completa el domingo o lunes.</p>
+    <table class="shop-table" id="shopTable"></table>
+
+    <h3>¿Cuánto es "120 g de proteína" en comida real?</h3>
+    <p class="desc">Gramos de proteína ≠ gramos de alimento. Esta tabla te muestra la equivalencia real para que sepas qué comprar y qué porción servir.</p>
+    <table class="protein-table" id="proteinTable"></table>
+  </div>
+
+  <div class="panel" id="panel-calendario">
+    <h2>Calendario para tu iPhone</h2>
+    <p class="desc">Genera un archivo .ics con las 12 semanas completas — cada día con su entrenamiento y el bloque correcto. Lo abres en tu iPhone y se agrega directo a Calendario.</p>
+    <div class="close-fields" style="margin-bottom:18px;">
+      <div class="close-field">
+        <label>Fecha del lunes — Semana 1</label>
+        <input type="date" id="calStartDate" value="2026-07-06">
+      </div>
+      <div class="close-field">
+        <label>Hora entre semana (lun-vie)</label>
+        <input type="time" id="calWeekdayTime" value="18:00">
+      </div>
+      <div class="close-field">
+        <label>Hora fin de semana (sáb-dom)</label>
+        <input type="time" id="calWeekendTime" value="08:00">
+      </div>
+    </div>
+    <button class="cal-download-btn" id="calDownloadBtn">Descargar calendario (.ics)</button>
+    <p class="desc" style="margin-top:14px;">Cómo importarlo: abre el archivo descargado en tu iPhone (desde Archivos, Mail o AirDrop) y toca "Añadir todos" — se crean los 84 eventos con recordatorio 15 min antes. Si cambias de fecha de inicio, vuelve a generar y reemplaza el anterior.</p>
+    <div class="save-note" id="calSave"></div>
+  </div>
+
+  <div class="panel" id="panel-domingo">
+    <h2>Check-in semanal — domingo</h2>
+    <p class="desc">Un solo registro por semana. Revisa lo que pasó los últimos 7 días.</p>
+    <div class="checkin-grid" id="checkinGrid"></div>
+    <h3>¿Qué días de entrenamiento completaste esta semana?</h3>
+    <div id="dayChecks"></div>
+    <div class="save-note" id="domingoSave"></div>
+  </div>
+
+  <div class="panel" id="panel-cierre">
+    <h2>Cierre de bloque</h2>
+    <p class="desc" id="checklistDesc"></p>
+    <div id="closeForm"></div>
+    <div class="save-note" id="checklistSave"></div>
+  </div>
+</div>
+
+<script>
+const TOTAL_WEEKS = 12;
+let currentWeek = 1;
+
+async function saveKey(key, value){
+  try{ await window.storage.set(key, JSON.stringify(value)); return true; }
+  catch(e){ console.error(e); return false; }
+}
+async function loadKey(key){
+  try{ const r = await window.storage.get(key); return r ? JSON.parse(r.value) : null; }
+  catch(e){ return null; }
+}
+function flash(id, msg){
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  setTimeout(()=>{ if(el.textContent===msg) el.textContent=''; }, 1800);
+}
+
+function drawPeaks(){
+  const svg = document.getElementById('peaks');
+  const w=800,h=110;
+  let path = `M0,${h}`;
+  const n = TOTAL_WEEKS;
+  const pts = [];
+  for(let i=0;i<=n;i++){
+    const x = (i/n)*w;
+    const base = h - (i/n)*70 - 10;
+    const jag = (i%2===0? 6 : -4);
+    const y = Math.max(10, base + jag);
+    pts.push([x,y]);
+  }
+  pts.forEach(p=> path += ` L${p[0]},${p[1]}`);
+  path += ` L${w},${h} Z`;
+  const mx = (currentWeek/n)*w;
+  const my = pts[currentWeek][1];
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7C9B7E" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#7C9B7E" stop-opacity="0.03"/>
+      </linearGradient>
+    </defs>
+    <path d="${path}" fill="url(#fillGrad)" stroke="#7C9B7E" stroke-width="2"/>
+    <line x1="${(4/n)*w}" y1="0" x2="${(4/n)*w}" y2="${h}" stroke="#333B37" stroke-dasharray="3,3"/>
+    <line x1="${(8/n)*w}" y1="0" x2="${(8/n)*w}" y2="${h}" stroke="#333B37" stroke-dasharray="3,3"/>
+    <circle cx="${mx}" cy="${my}" r="6" fill="#B5764C" stroke="#EDEDE6" stroke-width="1.5"/>
+  `;
+}
+
+function buildWeekRow(){
+  const row = document.getElementById('weekRow');
+  row.innerHTML = '';
+  for(let i=1;i<=TOTAL_WEEKS;i++){
+    const d = document.createElement('div');
+    d.className = 'week-dot' + (i===currentWeek?' active':'');
+    d.textContent = i;
+    d.onclick = ()=>{ currentWeek = i; onWeekChange(); };
+    row.appendChild(d);
+  }
+}
+
+function blockForWeek(w){
+  if(w<=4) return {n:1, name:'Bloque 1 · Adaptación', rpe:'RPE 6-7 · 3x10-12'};
+  if(w<=8) return {n:2, name:'Bloque 2 · Intensificación', rpe:'RPE 7-8 · 4x8-10'};
+  if(w<=11) return {n:3, name:'Bloque 3 · Especialización', rpe:'RPE 8-9 · 4x6-10'};
+  return {n:4, name:'Semana 12 · Deload + Test', rpe:'Volumen -40% / Intensidad -20%'};
+}
+
+const DAYTYPES = {
+  descanso:{label:'Descanso', kcal:1650, p:115, f:62, c:158},
+  superior:{label:'Superior/Cardio', kcal:1730, p:115, f:58, c:187},
+  pierna:{label:'Pierna pesado', kcal:1950, p:120, f:55, c:244}
+};
+
+const WEEK_PLAN = [
+  {day:'Lunes', daytype:'pierna',
+    1:'Sentadilla goblet 3x10-12 (mancuerna 10-12 kg) · Peso muerto rumano 3x10-12 (mancuernas 2x8-10 kg) · Prensa de piernas 3x12 (30-40 kg) · Elevación de talón 3x15 (20-30 kg)',
+    2:'Sentadilla barra 4x8-10 (barra 20-25 kg total) · Peso muerto rumano 4x8-10 (mancuernas 2x10-12 kg) · Búlgara 3x10/lado (mancuernas 2x6-8 kg) · Elevación talón 4x12 (30-40 kg)',
+    3:'Sentadilla barra 4x6-8 pesado (27-32 kg) · Peso muerto sumo 4x8 (barra 20-25 kg) · Hip thrust 1 pierna 3x8/lado (mancuerna 8-10 kg sobre cadera) · Drop-set talón (40-50 kg bajando)',
+    4:'Sentadilla técnica ligera 2x10 (barra vacía o mancuerna 6-8 kg) · Peso muerto ligero 2x10 (mancuernas 2x6 kg) · Movilidad cadera 10 min'},
+  {day:'Martes', daytype:'superior',
+    1:'Press banca/mancuerna 3x10-12 (2x6-8 kg) · Remo 3x10-12 (mancuerna 8-10 kg) · Press hombro 3x10-12 (2x4-5 kg) · Bíceps/tríceps 3x12 (2x4-6 kg) · Vacío abdominal 3x15-20s',
+    2:'Press banca 4x8-10 (2x8-10 kg) · Remo barra 4x8-10 (barra 20 kg) · Press hombro 4x8-10 (2x6 kg) · Bíceps/tríceps 4x10 (2x6-8 kg) · Vacío abdominal 3x20s · Dead bug 3x10/lado',
+    3:'Press banca 4x6-8 (2x10-12 kg) · Remo barra 4x6-8 (barra 25 kg) · Press hombro 4x6-8 (2x7-8 kg) · Superset brazos 3 rondas (2x6-8 kg) · Vacío abdominal 4x20s',
+    4:'Circuito superior ligero 2 rondas (2x4-5 kg) · Movilidad hombro 10 min · Vacío abdominal 2x15s'},
+  {day:'Miércoles', daytype:'pierna',
+    1:'Hip thrust 3x10-12 (barra + 10-15 kg) · Zancada caminando 3x10/lado (mancuernas 2x5-6 kg) · Curl femoral 3x12 (15-18 kg) · Abducción banda 3x15 (banda media)',
+    2:'Hip thrust 4x8-10 (barra + 20-25 kg) · Búlgara 4x8/lado (mancuernas 2x6-8 kg) · Curl femoral 4x10 (18-22 kg) · Abducción banda 3x20 (banda fuerte)',
+    3:'Hip thrust 1 pierna + drop set (mancuerna 8-10 kg) · Zancada con salto 4x8/lado (peso corporal) · Curl femoral rest-pause (22-25 kg) · Abducción 4x20 (banda fuerte)',
+    4:'Hip thrust técnica ligera 2x12 (barra sola 15-20 kg) · Banda glúteo activación 2x15 (banda ligera)'},
+  {day:'Jueves', daytype:'superior',
+    1:'Press militar 3x10-12 (2x4-5 kg) · Jalón/dominada asistida 3x10-12 (asistencia alta 25-30 kg) · Press inclinado 3x10-12 (2x6-8 kg) · Plancha 3x30-40s · Dead bug 3x10/lado',
+    2:'Press militar 4x8-10 (2x6 kg) · Jalón al pecho 4x8-10 (15-20 kg) · Press inclinado 4x8-10 (2x8-10 kg) · Plancha con carga 3x40s (disco 2-5 kg) · Dead bug 3x12/lado',
+    3:'Press militar 4x6-8 (2x7-8 kg) · Dominada/jalón pesado 4x6-8 (20-25 kg) · Press inclinado 4x6-8 (2x10-12 kg) · Core circuito 3 rondas (plancha, dead bug, pallof press)',
+    4:'Circuito superior ligero (2x4-5 kg) · Core y movilidad 15 min · Dead bug 2x10/lado'},
+  {day:'Viernes', daytype:'pierna',
+    1:'Puente glúteo unilateral 3x12/lado (peso corporal o 4-6 kg sobre cadera) · Patada glúteo polea 3x15 (5-8 kg) · Sentadilla sumo 3x12 (mancuerna 10-12 kg) · Gemelo 3x15 (20-25 kg)',
+    2:'Puente glúteo banda 4x12 (banda media) · Patada glúteo 4x15/lado (8-10 kg) · Sentadilla sumo 4x10 (mancuerna 14-16 kg) · Gemelo 4x15 (25-30 kg)',
+    3:'Circuito glúteo 3 rondas (banda fuerte) · Sentadilla sumo pesada 4x8 (mancuerna 16-20 kg) · Gemelo drop-set (30-35 kg bajando)',
+    4:'Activación glúteo banda 2x15 (banda ligera) · Movilidad cadera/tobillo 10 min'},
+  {day:'Sábado', daytype:'superior',
+    1:'Trote o caminata rápida, Zona 2, 30-35 min continuo (sin peso)',
+    2:'Trote Zona 2, 35-45 min, o intervalos suaves 1 min firme / 2 min suave x6 (sin peso)',
+    3:'Trote Zona 2, 40-45 min, o fartlek moderado (sin peso)',
+    4:'Caminata suave 25-30 min, ritmo conversacional (sin peso)'},
+  {day:'Domingo', daytype:'descanso',
+    1:'Caminata 30-40 min, ritmo conversacional (sin peso)',
+    2:'Caminata 40-45 min + 10 min movilidad general (sin peso)',
+    3:'Caminata 45 min + estiramiento piernas y glúteo (sin peso)',
+    4:'Caminata suave 20-25 min, recuperación activa (sin peso)'}
+];
+
+async function onWeekChange(){
+  buildWeekRow();
+  document.getElementById('weekBadge').textContent = 'Semana ' + currentWeek;
+  drawPeaks();
+  renderWeekPlan();
+  await renderDomingo();
+  await renderChecklist();
+}
+
+function renderWeekPlan(){
+  const block = blockForWeek(currentWeek);
+  document.getElementById('blockLabel').textContent = block.name + ' (' + block.rpe + ')';
+  const body = document.getElementById('weekPlanBody');
+  body.innerHTML = '';
+  WEEK_PLAN.forEach(d=>{
+    const dt = DAYTYPES[d.daytype];
+    const ex = d[block.n] || d[3];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><b>${d.day}</b></td>
+      <td>${ex}</td>
+      <td><span class="daytag ${d.daytype}">${dt.label}</span></td>
+      <td class="macros-mini">${dt.kcal} kcal · P${dt.p} C${dt.c} G${dt.f}</td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+// ---------- COMPRAS ----------
+const SHOP_ITEMS = [
+  ['Pechuga de pollo o pescado', '≈ 1.1 kg (≈ 7 pechugas medianas de 150 g)'],
+  ['Atún en lata (agua)', '6 latas'],
+  ['Huevos enteros', '9 unidades'],
+  ['Claras de huevo (o cartón líquido)', '27 unidades ≈ 1 cartón de claras'],
+  ['Queso fresco (o mozzarella semidescremada)', '150-200 g'],
+  ['Yogur griego natural (sin azúcar)', '3-4 potes de 200 g (snacks post-entreno o media tarde)'],
+  ['Proteína en polvo', '6 scoops ≈ 180 g'],
+  ['Quinua o arroz', '≈ 700 g crudo (≈ 4.5 tazas cocidas en la semana)'],
+  ['Camote', '≈ 750 g (1 grande + 2 medianos)'],
+  ['Plátano', '6 unidades'],
+  ['Avena', '300 g'],
+  ['Pan integral', '9 rebanadas ≈ media funda'],
+  ['Aguacate', '3 unidades'],
+  ['Maní o almendras', '160 g'],
+  ['Aceite de oliva', '≈ 110 ml (media botella pequeña)']
+];
+// ---------- MACROS POR TIPO DE DÍA ----------
+let selDaytype = 'pierna';
+function buildDaytypeRow(){
+  const row = document.getElementById('daytypeRow');
+  row.innerHTML = '';
+  Object.keys(DAYTYPES).forEach(k=>{
+    const dt = DAYTYPES[k];
+    const el = document.createElement('div');
+    el.className = 'daytype' + (k===selDaytype?' sel':'');
+    el.innerHTML = `<div class="n">${dt.label}</div><div class="k">${dt.kcal} kcal</div>`;
+    el.onclick = async ()=>{ selDaytype = k; buildDaytypeRow(); renderMacroCards(); renderMenuExample(); await renderMealPlan(); };
+    row.appendChild(el);
+  });
+}
+function renderMacroCards(){
+  const dt = DAYTYPES[selDaytype];
+  const grid = document.getElementById('macroGrid');
+  const pKcal = dt.p*4, cKcal = dt.c*4, fKcal = dt.f*9;
+  const rows = [
+    {label:'Kcal totales', val:dt.kcal+' kcal', pct:''},
+    {label:'Proteína', val:dt.p+' g', pct:Math.round(pKcal/dt.kcal*100)+'% · '+pKcal+' kcal'},
+    {label:'Carbohidratos', val:dt.c+' g', pct:Math.round(cKcal/dt.kcal*100)+'% · '+cKcal+' kcal'},
+    {label:'Grasa', val:dt.f+' g', pct:Math.round(fKcal/dt.kcal*100)+'% · '+fKcal+' kcal'}
+  ];
+  grid.innerHTML = rows.map(r=>`
+    <div class="macro-card">
+      <div class="lbl">${r.label}</div>
+      <div class="val">${r.val}</div>
+      <div class="pct">${r.pct}</div>
+    </div>`).join('');
+}
+
+const MENU_EXAMPLE = {
+  descanso:{
+    protein:[
+      ['150 g de pechuga de pollo o pescado', 34],
+      ['1 lata de atún en agua', 31],
+      ['4 claras + 1 huevo entero', 21],
+      ['200 g de yogur griego natural', 20]
+    ],
+    carb:[
+      ['1 taza de arroz o quinua cocida', 40],
+      ['1 camote mediano (150 g)', 30],
+      ['40 g de avena cruda', 24],
+      ['2 rebanadas de pan integral', 30],
+      ['1 fruta mediana (manzana o mandarina)', 25]
+    ],
+    fat:[
+      ['1/2 aguacate', 15],
+      ['1.5 cda de aceite de oliva', 21],
+      ['2 yemas de huevo', 10],
+      ['30 g de queso fresco', 6]
+    ]
+  },
+  superior:{
+    protein:[
+      ['120 g de pechuga de pollo o pescado', 27],
+      ['1 lata de atún en agua', 31],
+      ['4 claras + 1 huevo entero', 21],
+      ['150 g de yogur griego natural', 15],
+      ['1 scoop de whey (30 g polvo) post-entreno', 24]
+    ],
+    carb:[
+      ['1 taza de arroz o quinua cocida', 40],
+      ['1 camote mediano (150 g)', 30],
+      ['1 plátano mediano', 27],
+      ['50 g de avena cruda', 30],
+      ['2 rebanadas de pan integral', 30],
+      ['1 fruta mediana extra', 25]
+    ],
+    fat:[
+      ['1/2 aguacate', 15],
+      ['1 cda de aceite de oliva', 14],
+      ['25 g de maní', 14],
+      ['1 yema de huevo', 5],
+      ['50 g de queso fresco', 10]
+    ]
+  },
+  pierna:{
+    protein:[
+      ['130 g de pechuga de pollo o pescado', 29],
+      ['1 lata de atún en agua', 31],
+      ['4 claras + 1 huevo entero', 21],
+      ['1 scoop de whey + plátano + maní post-entreno', 24],
+      ['150 g de yogur griego natural', 15]
+    ],
+    carb:[
+      ['2 tazas de arroz o quinua cocida', 80],
+      ['1 camote grande (200 g)', 40],
+      ['1 plátano grande', 30],
+      ['50 g de avena cruda', 30],
+      ['2 rebanadas de pan integral', 30],
+      ['batido post-entreno (plátano + miel)', 34]
+    ],
+    fat:[
+      ['1/3 de aguacate', 10],
+      ['1 cda de aceite de oliva', 14],
+      ['20 g de maní', 11],
+      ['1 yema de huevo', 5],
+      ['40 g de queso fresco', 8],
+      ['leche del batido', 7]
+    ]
+  }
+};
+
+const MEAL_PLAN = {
+  descanso:{
+    desayuno:{items:['2 huevos enteros + 3 claras revueltas','30 g de queso fresco (o mozzarella semidescremada)','40 g de avena cocida con canela','1 mandarina o manzana pequeña'], p:28, c:39, g:14},
+    almuerzo:{items:['150 g de pechuga de pollo o pescado a la plancha','3/4 taza de arroz o quinua cocida','1/2 camote mediano (50 g)','Ensalada verde + 1/3 de aguacate + 1 cdta de aceite de oliva'], p:34, c:46, g:18},
+    cena:{items:['1 lata de atún en agua + 20 g de queso fresco (o mozzarella semidescremada)','1/3 taza de quinua o arroz + 1 rebanada de pan integral','Verduras salteadas + 1/2 aguacate'], p:34, c:40, g:18},
+    snack:{items:['200 g de yogur griego natural','1 fruta mediana + 15 g de avena o granola sin azúcar'], p:19, c:33, g:9}
+  },
+  superior:{
+    desayuno:{items:['1 huevo entero + 3 claras revueltas','100 g de yogur griego natural','20 g de queso fresco (o mozzarella semidescremada)','45 g de avena + 1 fruta pequeña'], p:29, c:44, g:13},
+    almuerzo:{items:['150 g de pechuga de pollo o pescado','1 taza de arroz o quinua cocida','1/2 camote mediano','Ensalada verde variada (lechuga, tomate, pepino)','1/3 de aguacate + 1 cdta de aceite de oliva'], p:34, c:52, g:18},
+    cena:{items:['1 lata de atún + 20 g de queso fresco (o mozzarella semidescremada)','1/3 taza de quinua + 1 rebanada de pan integral + 1 plátano pequeño','Ensalada de verduras al vapor + 1/2 aguacate'], p:34, c:47, g:16},
+    snack:{items:['Batido post-entreno: 1 scoop de whey + 1 plátano + 30 g de avena','25 g de maní'], p:24, c:45, g:14}
+  },
+  pierna:{
+    desayuno:{items:['1 huevo entero + 3 claras revueltas','100 g de yogur griego natural','20 g de queso fresco (o mozzarella semidescremada)','50 g de avena + 1 plátano pequeño'], p:29, c:52, g:12},
+    almuerzo:{items:['170 g de pechuga de pollo o pescado','1.5 tazas de arroz o quinua cocida','1 camote grande (150 g)','Ensalada verde variada (lechuga, tomate, pepino)','1/4 de aguacate + 1 cdta de aceite de oliva'], p:38, c:80, g:16},
+    cena:{items:['1 lata de atún + 20 g de queso fresco (o mozzarella semidescremada)','1 taza de quinua o arroz + 1 rebanada de pan integral','Ensalada de verduras al vapor + 1/3 de aguacate'], p:34, c:60, g:16},
+    snack:{items:['Batido post-entreno: 1 scoop de whey + 1 plátano grande + 30 g de avena + miel','20 g de maní'], p:24, c:54, g:10}
+  }
+};
+const MEAL_LABELS = {desayuno:'Desayuno', almuerzo:'Almuerzo', cena:'Cena', snack:'Snack / post-entreno'};
+
+function todayLogKey(){
+  return 'comidalog:' + new Date().toISOString().slice(0,10) + ':' + selDaytype;
+}
+
+function todayLogKey(){
+  return 'comidareal:' + new Date().toISOString().slice(0,10) + ':' + selDaytype;
+}
+
+function evalMeal(actualP, actualC, actualG, target){
+  const parts = [];
+  [['P', actualP, target.p], ['C', actualC, target.c], ['G', actualG, target.g]].forEach(([label, actual, obj])=>{
+    const diff = actual - obj;
+    const pct = obj>0 ? Math.abs(diff)/obj : 0;
+    if(pct <= 0.12) parts.push(`${label} ✔`);
+    else if(diff < 0) parts.push(`${label} faltó ${Math.abs(diff)}g`);
+    else parts.push(`${label} +${diff}g`);
+  });
+  const allGood = parts.every(p=>p.includes('✔'));
+  return {text: parts.join(' · '), status: allGood ? 'ok' : 'off'};
+}
+
+async function renderMealPlan(){
+  const plan = MEAL_PLAN[selDaytype];
+  const box = document.getElementById('mealPlan');
+  const totalP = Object.values(plan).reduce((s,m)=>s+m.p,0);
+  const totalC = Object.values(plan).reduce((s,m)=>s+m.c,0);
+  const totalG = Object.values(plan).reduce((s,m)=>s+m.g,0);
+  const saved = await loadKey(todayLogKey()) || {};
+
+  box.innerHTML = `
+    <h3 style="margin-top:0;">Menú distribuido por comida — ${DAYTYPES[selDaytype].label}</h3>
+    <p class="desc" style="margin-bottom:14px;">Así reparte el objetivo diario en tus 4 comidas. Los números son aproximados (±5-10%) — no necesitas pesar cada gramo.</p>
+    <div class="meal-grid">
+      ${Object.keys(MEAL_LABELS).map(k=>{
+        const meal = plan[k];
+        const savedVal = saved[k] || '';
+        return `
+        <div class="meal-card">
+          <div class="meal-title">${MEAL_LABELS[k]}</div>
+          <ul>${meal.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+          <div class="meal-macros">
+            <span>P ${meal.p}g</span><span>C ${meal.c}g</span><span>G ${meal.g}g</span>
+          </div>
+          <label class="meal-actual-label">P / C / G que te dio Claude</label>
+          <input class="meal-entry" id="entry_${k}" placeholder="ej: 32 45 14" value="${savedVal}">
+          <div class="meal-verdict" id="verdict_${k}"></div>
+        </div>`;
+      }).join('')}
+    </div>
+    <p class="desc" style="margin-top:12px;">Objetivo del día: <b>P ${totalP}g · C ${totalC}g · G ${totalG}g</b> (objetivo total: P ${DAYTYPES[selDaytype].p}g · C ${DAYTYPES[selDaytype].c}g · G ${DAYTYPES[selDaytype].f}g).</p>
+    <p class="desc" id="dayVerdict" style="margin-top:6px;"></p>
+    <p class="desc" style="margin-top:10px;">Escribe los 3 números que Claude te dé en el chat (proteína, carbohidrato, grasa, en ese orden, separados por espacio) — el dashboard te dice al instante si ese plato quedó bien.</p>
+  `;
+
+  Object.keys(MEAL_LABELS).forEach(k=>{
+    const input = document.getElementById('entry_'+k);
+    const verdictEl = document.getElementById('verdict_'+k);
+    const update = async ()=>{
+      const raw = input.value.trim();
+      const nums = (raw.match(/\d+(\.\d+)?/g) || []).map(Number);
+      if(nums.length>=3){
+        const [ap, ac, ag] = nums;
+        const r = evalMeal(ap, ac, ag, plan[k]);
+        verdictEl.innerHTML = r.text;
+        verdictEl.className = 'meal-verdict ' + r.status;
+      } else {
+        verdictEl.innerHTML = '';
+        verdictEl.className = 'meal-verdict';
+      }
+      const data = {};
+      Object.keys(MEAL_LABELS).forEach(kk=> data[kk] = document.getElementById('entry_'+kk).value);
+      await saveKey(todayLogKey(), data);
+      updateDayVerdict();
+    };
+    input.addEventListener('input', update);
+    if(savedVal_exists(saved, k)) update();
+  });
+
+  function savedVal_exists(saved, k){ return !!(saved[k] && saved[k].trim()); }
+
+  function updateDayVerdict(){
+    let sp=0, sc=0, sg=0, count=0;
+    Object.keys(MEAL_LABELS).forEach(k=>{
+      const raw = document.getElementById('entry_'+k).value.trim();
+      const nums = (raw.match(/\d+(\.\d+)?/g) || []).map(Number);
+      if(nums.length>=3){ sp+=nums[0]; sc+=nums[1]; sg+=nums[2]; count++; }
+    });
+    const dv = document.getElementById('dayVerdict');
+    if(count===0){ dv.innerHTML=''; return; }
+    const dt = DAYTYPES[selDaytype];
+    const r = evalMeal(sp, sc, sg, {p:dt.p, c:dt.c, g:dt.f});
+    dv.innerHTML = `<b>Suma de lo registrado hoy (${count}/4 comidas):</b> P${sp}g/C${sc}g/G${sg}g — ${r.text}`;
+  }
+  updateDayVerdict();
+}
+
+function renderMenuExample(){
+  const m = MENU_EXAMPLE[selDaytype];
+  const proteinTotal = m.protein.reduce((s,i)=>s+i[1],0);
+  const carbTotal = m.carb.reduce((s,i)=>s+i[1],0);
+  const fatTotal = m.fat.reduce((s,i)=>s+i[1],0);
+  const box = document.getElementById('menuExample');
+  box.innerHTML = `
+    <h3 style="margin-top:0;">Ejemplo real para llegar a esos gramos</h3>
+    <p class="desc" style="margin-bottom:14px;">Puedes intercambiar cualquier ítem por uno equivalente en gramos — esto es una guía, no una receta obligatoria.</p>
+    <div class="menu-cols">
+      <div class="menu-col protein">
+        <div class="mc-title">Proteína</div>
+        <ul>${m.protein.map(i=>`<li>${i[0]} — <b>${i[1]} g</b></li>`).join('')}</ul>
+        <div class="mc-total">Total ≈ ${proteinTotal} g</div>
+      </div>
+      <div class="menu-col carb">
+        <div class="mc-title">Carbohidratos</div>
+        <ul>${m.carb.map(i=>`<li>${i[0]} — <b>${i[1]} g</b></li>`).join('')}</ul>
+        <div class="mc-total">Total ≈ ${carbTotal} g</div>
+      </div>
+      <div class="menu-col fat">
+        <div class="mc-title">Grasas</div>
+        <ul>${m.fat.map(i=>`<li>${i[0]} — <b>${i[1]} g</b></li>`).join('')}</ul>
+        <div class="mc-total">Total ≈ ${fatTotal} g</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderShopping(){
+  const table = document.getElementById('shopTable');
+  table.innerHTML = SHOP_ITEMS.map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td></tr>`).join('');
+}
+
+const PROTEIN_REF = [
+  ['Pechuga de pollo cruda, sin piel', '150 g = 1 pechuga mediana (palma + dedos, 2 cm grosor)', '~34 g'],
+  ['Esa misma pechuga ya cocida', 'queda en ~120 g (pierde agua)', '~34 g (no cambia)'],
+  ['Atún en lata, escurrido', '1 lata estándar (~120 g escurrido)', '~31 g'],
+  ['Huevo entero mediano', '1 unidad (50 g)', '~6.5 g'],
+  ['Clara de huevo', '1 unidad (33 g)', '~3.6 g'],
+  ['Queso fresco', '50 g (caja de fósforos)', '~7 g'],
+  ['Mozzarella semidescremada (alternativa al queso fresco)', '50 g', '~9-10 g'],
+  ['Camarón cocido', '100 g (≈ 12-15 medianos)', '~24 g'],
+  ['Carne de res magra cocida', '100 g (mazo de cartas)', '~27 g'],
+  ['Batido de proteína', '1 scoop (30 g polvo)', '~24 g'],
+  ['Chocho (lupino) cocido', '100 g (≈ 3/4 taza)', '~16 g'],
+  ['Yogur griego natural, sin azúcar', '200 g (≈ 1 pote individual grande)', '~20 g']
+];
+function renderProteinRef(){
+  const table = document.getElementById('proteinTable');
+  table.innerHTML = '<tr><th>Alimento</th><th>Cantidad práctica</th><th>Proteína</th></tr>' +
+    PROTEIN_REF.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+
+// ---------- CHECK-IN DOMINGO ----------
+const CHECKIN_FIELDS = [
+  {k:'peso', label:'Peso promedio (kg)'},
+  {k:'fcreposo', label:'FC reposo promedio'},
+  {k:'bodybattery', label:'Body Battery AM promedio'},
+  {k:'trainingstatus', label:'Training Status'},
+];
+async function renderDomingo(){
+  const stateKey = 'domingo:week' + currentWeek;
+  const saved = await loadKey(stateKey) || {};
+
+  const grid = document.getElementById('checkinGrid');
+  grid.innerHTML = '';
+  CHECKIN_FIELDS.forEach(f=>{
+    const div = document.createElement('div');
+    div.className = 'g-field';
+    div.innerHTML = `<label>${f.label}</label><input data-k="${f.k}" value="${saved[f.k]||''}">`;
+    grid.appendChild(div);
+  });
+  const notesDiv = document.createElement('div');
+  notesDiv.className = 'g-field';
+  notesDiv.style.gridColumn = '1/-1';
+  notesDiv.innerHTML = `<label>Notas de la semana</label><textarea data-k="notas">${saved.notas||''}</textarea>`;
+  grid.appendChild(notesDiv);
+
+  const saveAll = async ()=>{
+    const data = {};
+    grid.querySelectorAll('input,textarea,select').forEach(i=> data[i.dataset.k]=i.value);
+    dayCheckContainer.querySelectorAll('input[type=checkbox]').forEach(c=> data[c.id]=c.checked);
+    await saveKey(stateKey, data);
+    flash('domingoSave', 'Guardado ' + new Date().toLocaleTimeString());
+  };
+  grid.querySelectorAll('input,textarea,select').forEach(inp=> inp.addEventListener('input', saveAll));
+
+  const dayCheckContainer = document.getElementById('dayChecks');
+  dayCheckContainer.innerHTML = '';
+  WEEK_PLAN.forEach((d,idx)=>{
+    const id = 'dc'+idx;
+    const row = document.createElement('div');
+    row.className = 'day-check-row' + (saved[id] ? ' done' : '');
+    row.innerHTML = `
+      <span class="dname">${d.day}</span>
+      <input type="checkbox" id="${id}" ${saved[id]?'checked':''}>
+      <label for="${id}">${d.daytype==='descanso'?'Caminata suave completada':(d.daytype==='pierna'?'Entrenamiento de pierna/glúteo completado':'Entrenamiento superior/cardio completado')}</label>
+    `;
+    dayCheckContainer.appendChild(row);
+  });
+  dayCheckContainer.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      cb.closest('.day-check-row').classList.toggle('done', cb.checked);
+      saveAll();
+    });
+  });
+}
+
+// ---------- CIERRE DE BLOQUE ----------
+function closeWeekForBlock(w){
+  if(w<=4) return 4;
+  if(w<=8) return 8;
+  if(w<=11) return 11;
+  return 12;
+}
+function prevCloseWeek(closeWeek){
+  if(closeWeek===4) return null;
+  if(closeWeek===8) return 4;
+  if(closeWeek===11) return 8;
+  return 11;
+}
+const MEASURE_FIELDS = [
+  {k:'cintura', label:'Cintura (cm)'},
+  {k:'cadera', label:'Cadera (cm)'},
+  {k:'muslo', label:'Muslo (cm)'},
+  {k:'gluteo', label:'Glúteo (cm)'},
+  {k:'peso', label:'Peso promedio del bloque (kg)'},
+  {k:'rm_sentadilla', label:'1RM estimado sentadilla (kg)'},
+  {k:'rm_hipthrust', label:'1RM estimado hip thrust (kg)'},
+  {k:'rm_pesomuerto', label:'1RM estimado peso muerto (kg)'}
+];
+function deltaHtml(curr, prev, lowerIsProgress){
+  if(curr==='' || curr==null || prev==null || prev==='' || isNaN(curr) || isNaN(prev)) return '';
+  const d = parseFloat(curr) - parseFloat(prev);
+  if(Math.abs(d) < 0.05) return `<div class="close-delta flat">sin cambio vs bloque anterior</div>`;
+  const improved = lowerIsProgress ? d < 0 : d > 0;
+  const cls = improved ? 'down' : 'up';
+  return `<div class="close-delta ${cls}">${d>0?'+':''}${d.toFixed(1)} vs bloque anterior</div>`;
+}
+async function renderChecklist(){
+  const closeWeek = closeWeekForBlock(currentWeek);
+  document.getElementById('checklistDesc').textContent =
+    `Checkpoint real cada 4 semanas: compara medidas, peso y fuerza contra el bloque anterior para decidir si ajustas calorías o carga antes del siguiente bloque. Corresponde a la semana ${closeWeek} (estás viendo la semana ${currentWeek}).`;
+  const stateKey = 'cierre:close' + closeWeek;
+  const saved = await loadKey(stateKey) || {};
+  const prevWeek = prevCloseWeek(closeWeek);
+  const prevSaved = prevWeek ? (await loadKey('cierre:close' + prevWeek) || {}) : {};
+
+  const form = document.getElementById('closeForm');
+  form.innerHTML = `
+    <div class="close-section">
+      <h3>Medidas y fuerza</h3>
+      <div class="close-fields" id="measureFields"></div>
+    </div>
+    <div class="close-section">
+      <h3>Fotos de progreso</h3>
+      <div class="close-photo-row">
+        <input type="checkbox" id="fotos_tomadas" ${saved.fotos_tomadas?'checked':''}>
+        <label for="fotos_tomadas">Tomé las fotos en las mismas condiciones de luz y pose que el bloque anterior</label>
+      </div>
+      <div class="close-field close-wide" style="margin-top:8px;">
+        <label>Dónde las guardaste (carpeta, álbum, etc.)</label>
+        <input id="fotos_ubicacion" value="${saved.fotos_ubicacion||''}">
+      </div>
+    </div>
+    <div class="close-section">
+      <h3>Ajustes para el siguiente bloque</h3>
+      <div class="close-fields">
+        <div class="close-field close-wide">
+          <label>¿Cómo sentiste el RPE del bloque? (¿subir, mantener o bajar carga?)</label>
+          <textarea id="rpe_nota">${saved.rpe_nota||''}</textarea>
+        </div>
+        <div class="close-field close-wide">
+          <label>Training Status / HRV de las últimas 2 semanas (lo que veas en Garmin)</label>
+          <textarea id="garmin_nota">${saved.garmin_nota||''}</textarea>
+        </div>
+        <div class="close-field close-wide">
+          <label>Foco del siguiente bloque</label>
+          <textarea id="foco_nota">${saved.foco_nota||''}</textarea>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const mf = document.getElementById('measureFields');
+  mf.innerHTML = MEASURE_FIELDS.map(f=>{
+    const val = saved[f.k] ?? '';
+    return `
+      <div class="close-field">
+        <label>${f.label}</label>
+        <input type="number" step="0.1" data-k="${f.k}" value="${val}">
+        <div class="delta-holder" data-deltafor="${f.k}"></div>
+      </div>`;
+  }).join('');
+
+  const refreshDeltas = ()=>{
+    MEASURE_FIELDS.forEach(f=>{
+      const input = mf.querySelector(`input[data-k="${f.k}"]`);
+      const holder = mf.querySelector(`[data-deltafor="${f.k}"]`);
+      const lowerIsProgress = ['cintura','cadera','muslo'].includes(f.k); // grasa baja = progreso; glúteo/fuerza/peso no aplica igual
+      const isBodyFatArea = ['cintura'].includes(f.k);
+      holder.innerHTML = deltaHtml(input.value, prevSaved[f.k], isBodyFatArea);
+    });
+  };
+  refreshDeltas();
+
+  const saveAll = async ()=>{
+    const data = {
+      fotos_tomadas: document.getElementById('fotos_tomadas').checked,
+      fotos_ubicacion: document.getElementById('fotos_ubicacion').value,
+      rpe_nota: document.getElementById('rpe_nota').value,
+      garmin_nota: document.getElementById('garmin_nota').value,
+      foco_nota: document.getElementById('foco_nota').value
+    };
+    mf.querySelectorAll('input[data-k]').forEach(i=> data[i.dataset.k] = i.value);
+    await saveKey(stateKey, data);
+    flash('checklistSave', 'Guardado ' + new Date().toLocaleTimeString());
+  };
+  form.querySelectorAll('input,textarea').forEach(el=>{
+    el.addEventListener('input', ()=>{ refreshDeltas(); saveAll(); });
+  });
+}
+
+// ---------- CALENDARIO (.ics) ----------
+const DAY_TITLES = [
+  'Piernas/Glúteo — Fuerza pesada',
+  'Tren superior',
+  'Glúteo/Piernas — Hipertrofia',
+  'Tren superior + Core',
+  'Glúteo accesorio + Piernas',
+  'Cardio — Trote/Caminata',
+  'Cardio suave — Caminata activa'
+];
+const DAY_DURATIONS = [75, 60, 70, 60, 60, 45, 40]; // minutos, Lunes..Domingo
+
+function pad2(n){ return n.toString().padStart(2,'0'); }
+function icsDate(d){ return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate()); }
+function icsDateTime(d, hh, mm){ return `${icsDate(d)}T${pad2(hh)}${pad2(mm)}00`; }
+function escapeICS(text){
+  return String(text).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+}
+
+function buildICS(startDateStr, weekdayTimeStr, weekendTimeStr){
+  const [sy, sm, sd] = startDateStr.split('-').map(Number);
+  const startDate = new Date(sy, sm-1, sd); // lunes semana 1, medianoche local
+  const [wdH, wdM] = weekdayTimeStr.split(':').map(Number);
+  const [weH, weM] = weekendTimeStr.split(':').map(Number);
+
+  let lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Ascenso 2026//Recomposicion Corporal//ES',
+    'CALSCALE:GREGORIAN'
+  ];
+  const dtstamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+
+  for(let w=0; w<TOTAL_WEEKS; w++){
+    const block = blockForWeek(w+1);
+    for(let d=0; d<7; d++){
+      const date = new Date(startDate);
+      date.setDate(startDate.getDate() + w*7 + d);
+      const plan = WEEK_PLAN[d];
+      const exerciseText = plan[block.n] || plan[3];
+      const isWeekend = d>=5;
+      const hh = isWeekend ? weH : wdH;
+      const mm = isWeekend ? weM : wdM;
+      const durMin = DAY_DURATIONS[d];
+      const endDate = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hh, mm + durMin);
+
+      const title = `${plan.day} · ${DAY_TITLES[d]} (Sem ${w+1})`;
+      const desc = `${exerciseText}\nBloque: ${block.name}`;
+
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:ascenso2026-w' + (w+1) + '-d' + d + '@dashboard');
+      lines.push('DTSTAMP:' + dtstamp);
+      lines.push('DTSTART:' + icsDateTime(date, hh, mm));
+      lines.push('DTEND:' + icsDateTime(endDate, endDate.getHours(), endDate.getMinutes()));
+      lines.push('SUMMARY:' + escapeICS(title));
+      lines.push('DESCRIPTION:' + escapeICS(desc));
+      lines.push('BEGIN:VALARM');
+      lines.push('TRIGGER:-PT15M');
+      lines.push('ACTION:DISPLAY');
+      lines.push('DESCRIPTION:Entrenamiento en 15 min');
+      lines.push('END:VALARM');
+      lines.push('END:VEVENT');
+    }
+  }
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+
+function downloadICS(){
+  const startDateStr = document.getElementById('calStartDate').value;
+  const weekdayTime = document.getElementById('calWeekdayTime').value;
+  const weekendTime = document.getElementById('calWeekendTime').value;
+  if(!startDateStr){ flash('calSave', 'Selecciona una fecha de inicio'); return; }
+  const icsContent = buildICS(startDateStr, weekdayTime, weekendTime);
+  const blob = new Blob([icsContent], {type:'text/calendar;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ascenso2026-plan-entrenamiento.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  flash('calSave', '84 eventos generados y descargados');
+}
+document.getElementById('calDownloadBtn').addEventListener('click', downloadICS);
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.panel).classList.add('active');
+  });
+});
+
+(async function init(){
+  renderShopping();
+  renderProteinRef();
+  buildDaytypeRow();
+  renderMacroCards();
+  renderMenuExample();
+  await renderMealPlan();
+  await onWeekChange();
+})();
+</script>
+</body>
+</html>
