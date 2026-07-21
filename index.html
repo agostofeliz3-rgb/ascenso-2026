@@ -241,7 +241,7 @@
 
   <div class="panel" id="panel-compras">
     <h2>Lista de compras de la semana</h2>
-    <p class="desc">Calculada sobre tu plan real de 7 días (3 días pierna, 3 superior/cardio, 1 descanso). Cómprala completa el domingo o lunes.</p>
+    <p class="desc">Calculada sobre tu plan real de la semana (2 días pierna, 2 superior, 3 descanso). Cómprala completa el domingo o lunes.</p>
     <table class="shop-table" id="shopTable"></table>
 
     <h3>¿Cuánto es "120 g de proteína" en comida real?</h3>
@@ -383,21 +383,21 @@ const WEEK_PLAN = [
     2:'Press militar 4x8-10 (2x6 kg) · Jalón al pecho 4x8-10 (15-20 kg) · Press inclinado 4x8-10 (2x8-10 kg) · Plancha con carga 3x40s (disco 2-5 kg) · Dead bug 3x12/lado',
     3:'Press militar 4x6-8 (2x7-8 kg) · Dominada/jalón pesado 4x6-8 (20-25 kg) · Press inclinado 4x6-8 (2x10-12 kg) · Core circuito 3 rondas (plancha, dead bug, pallof press)',
     4:'Circuito superior ligero (2x4-5 kg) · Core y movilidad 15 min · Dead bug 2x10/lado'},
-  {day:'Viernes', daytype:'pierna',
-    1:'Puente glúteo unilateral 3x12/lado (peso corporal o 4-6 kg sobre cadera) · Patada glúteo polea 3x15 (5-8 kg) · Sentadilla sumo 3x12 (mancuerna 10-12 kg) · Gemelo 3x15 (20-25 kg)',
-    2:'Puente glúteo banda 4x12 (banda media) · Patada glúteo 4x15/lado (8-10 kg) · Sentadilla sumo 4x10 (mancuerna 14-16 kg) · Gemelo 4x15 (25-30 kg)',
-    3:'Circuito glúteo 3 rondas (banda fuerte) · Sentadilla sumo pesada 4x8 (mancuerna 16-20 kg) · Gemelo drop-set (30-35 kg bajando)',
-    4:'Activación glúteo banda 2x15 (banda ligera) · Movilidad cadera/tobillo 10 min'},
-  {day:'Sábado', daytype:'superior',
-    1:'Trote o caminata rápida, Zona 2, 30-35 min continuo (sin peso)',
-    2:'Trote Zona 2, 35-45 min, o intervalos suaves 1 min firme / 2 min suave x6 (sin peso)',
-    3:'Trote Zona 2, 40-45 min, o fartlek moderado (sin peso)',
-    4:'Caminata suave 25-30 min, ritmo conversacional (sin peso)'},
+  {day:'Viernes', daytype:'descanso',
+    1:'Descanso completo, o caminata suave opcional 20-30 min',
+    2:'Descanso completo, o caminata suave opcional 20-30 min',
+    3:'Descanso completo, o caminata suave opcional 20-30 min',
+    4:'Descanso completo, o caminata muy suave 15-20 min'},
+  {day:'Sábado', daytype:'descanso',
+    1:'Descanso completo, o caminata suave opcional 20-30 min',
+    2:'Descanso completo, o caminata suave opcional 20-30 min',
+    3:'Descanso completo, o caminata suave opcional 20-30 min',
+    4:'Descanso completo, o caminata muy suave 15-20 min'},
   {day:'Domingo', daytype:'descanso',
-    1:'Caminata 30-40 min, ritmo conversacional (sin peso)',
-    2:'Caminata 40-45 min + 10 min movilidad general (sin peso)',
-    3:'Caminata 45 min + estiramiento piernas y glúteo (sin peso)',
-    4:'Caminata suave 20-25 min, recuperación activa (sin peso)'}
+    1:'Descanso completo, o caminata suave opcional 20-30 min',
+    2:'Descanso completo, o caminata suave opcional 20-30 min',
+    3:'Descanso completo, o caminata suave opcional 20-30 min',
+    4:'Descanso completo, o caminata muy suave 15-20 min'}
 ];
 
 async function onWeekChange(){
@@ -431,20 +431,19 @@ function renderWeekPlan(){
 // ---------- COMPRAS ----------
 const SHOP_ITEMS = [
   ['Pechuga de pollo o pescado', '≈ 1.1 kg (≈ 7 pechugas medianas de 150 g)'],
-  ['Atún en lata (agua)', '6 latas'],
-  ['Huevos enteros', '9 unidades'],
-  ['Claras de huevo (o cartón líquido)', '27 unidades ≈ 1 cartón de claras'],
-  ['Queso fresco (o mozzarella semidescremada)', '150-200 g'],
-  ['Yogur griego natural (sin azúcar)', '3-4 potes de 200 g (snacks post-entreno o media tarde)'],
-  ['Proteína en polvo', '6 scoops ≈ 180 g'],
-  ['Quinua o arroz', '≈ 700 g crudo (≈ 4.5 tazas cocidas en la semana)'],
-  ['Camote', '≈ 750 g (1 grande + 2 medianos)'],
-  ['Plátano', '6 unidades'],
-  ['Avena', '300 g'],
-  ['Pan integral', '9 rebanadas ≈ media funda'],
-  ['Aguacate', '3 unidades'],
-  ['Maní o almendras', '160 g'],
-  ['Aceite de oliva', '≈ 110 ml (media botella pequeña)']
+  ['Atún en lata (agua)', '7 latas'],
+  ['Huevos enteros', '10 unidades'],
+  ['Claras de huevo (o cartón líquido)', '21 unidades ≈ 3/4 de cartón de claras'],
+  ['Queso fresco (o mozzarella semidescremada)', '≈ 300 g'],
+  ['Yogur griego natural (sin azúcar)', '5 potes de 200 g (desayunos y snacks)'],
+  ['Proteína en polvo', '4 scoops ≈ 120 g'],
+  ['Quinua o arroz', '≈ 600 g crudo (menos que antes — ahora solo 4 días entrenas)'],
+  ['Camote', '≈ 600 g (1 grande + 1 mediano)'],
+  ['Avena', '500 g'],
+  ['Pan integral', '7 rebanadas ≈ 1/3 de funda'],
+  ['Aguacate', '5 unidades'],
+  ['Maní o almendras', '90 g'],
+  ['Aceite de oliva', '≈ 35 ml (poco, solo para cocinar)']
 ];
 // ---------- MACROS POR TIPO DE DÍA ----------
 let selDaytype = 'pierna';
@@ -511,7 +510,7 @@ const MENU_EXAMPLE = {
     carb:[
       ['1 taza de arroz o quinua cocida', 40],
       ['1 camote mediano (150 g)', 30],
-      ['1 plátano mediano', 27],
+      ['1 manzana o frutilla extra', 25],
       ['50 g de avena cruda', 30],
       ['2 rebanadas de pan integral', 30],
       ['1 fruta mediana extra', 25]
@@ -529,16 +528,16 @@ const MENU_EXAMPLE = {
       ['130 g de pechuga de pollo o pescado', 29],
       ['1 lata de atún en agua', 31],
       ['4 claras + 1 huevo entero', 21],
-      ['1 scoop de whey + plátano + maní post-entreno', 24],
+      ['1 scoop de whey + maní post-entreno', 24],
       ['150 g de yogur griego natural', 15]
     ],
     carb:[
       ['2 tazas de arroz o quinua cocida', 80],
       ['1 camote grande (200 g)', 40],
-      ['1 plátano grande', 30],
+      ['1 manzana o frutilla grande', 28],
       ['50 g de avena cruda', 30],
       ['2 rebanadas de pan integral', 30],
-      ['batido post-entreno (plátano + miel)', 34]
+      ['batido post-entreno (avena extra + fruta)', 36]
     ],
     fat:[
       ['1/3 de aguacate', 10],
@@ -561,14 +560,14 @@ const MEAL_PLAN = {
   superior:{
     desayuno:{items:['1 huevo entero + 3 claras revueltas','100 g de yogur griego natural','20 g de queso fresco (o mozzarella semidescremada)','45 g de avena + 1 fruta pequeña'], p:29, c:44, g:13},
     almuerzo:{items:['150 g de pechuga de pollo o pescado','1 taza de arroz o quinua cocida','1/2 camote mediano','Ensalada verde variada (lechuga, tomate, pepino)','1/3 de aguacate + 1 cdta de aceite de oliva'], p:34, c:52, g:18},
-    cena:{items:['1 lata de atún + 20 g de queso fresco (o mozzarella semidescremada)','1/3 taza de quinua + 1 rebanada de pan integral + 1 plátano pequeño','Ensalada de verduras al vapor + 1/2 aguacate'], p:34, c:47, g:16},
-    snack:{items:['Batido post-entreno: 1 scoop de whey + 1 plátano + 30 g de avena','25 g de maní'], p:24, c:45, g:14}
+    cena:{items:['1 lata de atún + 20 g de queso fresco (o mozzarella semidescremada)','1/3 taza de quinua + 1 rebanada de pan integral + 1 manzana pequeña','Ensalada de verduras al vapor + 1/2 aguacate'], p:34, c:47, g:16},
+    snack:{items:['Batido post-entreno: 1 scoop de whey + 1 manzana o frutillas + 30 g de avena','25 g de maní'], p:24, c:45, g:14}
   },
   pierna:{
-    desayuno:{items:['1 huevo entero + 3 claras revueltas','100 g de yogur griego natural','20 g de queso fresco (o mozzarella semidescremada)','50 g de avena + 1 plátano pequeño'], p:29, c:52, g:12},
+    desayuno:{items:['1 huevo entero + 3 claras revueltas','100 g de yogur griego natural','20 g de queso fresco (o mozzarella semidescremada)','50 g de avena + 1 manzana pequeña'], p:29, c:52, g:12},
     almuerzo:{items:['170 g de pechuga de pollo o pescado','1.5 tazas de arroz o quinua cocida','1 camote grande (150 g)','Ensalada verde variada (lechuga, tomate, pepino)','1/4 de aguacate + 1 cdta de aceite de oliva'], p:38, c:80, g:16},
     cena:{items:['1 lata de atún + 20 g de queso fresco (o mozzarella semidescremada)','1 taza de quinua o arroz + 1 rebanada de pan integral','Ensalada de verduras al vapor + 1/3 de aguacate'], p:34, c:60, g:16},
-    snack:{items:['Batido post-entreno: 1 scoop de whey + 1 plátano grande + 30 g de avena + miel','20 g de maní'], p:24, c:54, g:10}
+    snack:{items:['Batido post-entreno: 1 scoop de whey + 40 g de avena + frutillas','20 g de maní'], p:24, c:54, g:10}
   }
 };
 const MEAL_LABELS = {desayuno:'Desayuno', almuerzo:'Almuerzo', cena:'Cena', snack:'Snack / post-entreno'};
@@ -766,7 +765,7 @@ async function renderDomingo(){
     row.innerHTML = `
       <span class="dname">${d.day}</span>
       <input type="checkbox" id="${id}" ${saved[id]?'checked':''}>
-      <label for="${id}">${d.daytype==='descanso'?'Caminata suave completada':(d.daytype==='pierna'?'Entrenamiento de pierna/glúteo completado':'Entrenamiento superior/cardio completado')}</label>
+      <label for="${id}">${d.daytype==='descanso'?'Día de descanso respetado':(d.daytype==='pierna'?'Entrenamiento de pierna/glúteo completado':'Entrenamiento superior/cardio completado')}</label>
     `;
     dayCheckContainer.appendChild(row);
   });
@@ -899,11 +898,11 @@ const DAY_TITLES = [
   'Tren superior',
   'Glúteo/Piernas — Hipertrofia',
   'Tren superior + Core',
-  'Glúteo accesorio + Piernas',
-  'Cardio — Trote/Caminata',
-  'Cardio suave — Caminata activa'
+  'Descanso',
+  'Descanso',
+  'Descanso'
 ];
-const DAY_DURATIONS = [75, 60, 70, 60, 60, 45, 40]; // minutos, Lunes..Domingo
+const DAY_DURATIONS = [75, 60, 70, 60, 20, 20, 20]; // minutos, Lunes..Domingo (Vie-Dom = caminata opcional o 0)
 
 function pad2(n){ return n.toString().padStart(2,'0'); }
 function icsDate(d){ return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate()); }
